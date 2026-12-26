@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="format-detection" content="telephone=no">
+<title>红星街道 · 第3段</title>
+<style>
+:root{color-scheme:dark}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#000;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh}
+.stage{position:relative;width:100%;max-width:min(1120px,calc(100dvh * 16 / 9));aspect-ratio:16/9;background:#000}
+video{display:block;width:100%;height:100%;object-fit:contain;background:#000;outline:none}
+.btn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  background:rgba(0,0,0,.10);border:0;padding:0;cursor:pointer;-webkit-appearance:none;appearance:none}
+.btn svg{width:88px;height:88px;filter:drop-shadow(0 6px 22px rgba(0,0,0,.55))}
+.btn[hidden]{display:none}
+.hint{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:#9a9086;font-size:14px;letter-spacing:.12em;text-align:center;padding:0 20px}
+@media (max-width:420px){.btn svg{width:72px;height:72px}}
+</style>
+</head>
+<body>
+<div class="stage">
+  <video id="v" src="assets/page3/video.mp4"
+         playsinline webkit-playsinline x5-playsinline preload="auto"
+         controlsList="nodownload" disablepictureinpicture></video>
+  <button class="btn" id="b" type="button" aria-label="播放">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="45" fill="rgba(0,0,0,.38)" stroke="rgba(255,255,255,.9)" stroke-width="2.5"/>
+      <path d="M41 32 L72 50 L41 68 Z" fill="#ffffff"/>
+    </svg>
+  </button>
+  <div class="hint" id="h">视频待放入 · 请替换 assets/page3/video.mp4</div>
+</div>
+<script>
+(function(){
+  var v=document.getElementById('v'), b=document.getElementById('b'), h=document.getElementById('h');
+  function play(){
+    b.hidden=true;
+    v.controls=true;
+    var r=v.play();
+    if(r&&r['catch']){r['catch'](function(){b.hidden=false;v.controls=false;});}
+  }
+  b.addEventListener('click',play);
+  v.addEventListener('play',function(){b.hidden=true;h.style.display='none';});
+  v.addEventListener('ended',function(){b.hidden=false;v.controls=true;});
+  v.addEventListener('error',function(){h.style.display='flex';b.hidden=true;});
+})();
+</script>
+</body>
+</html>
